@@ -1,0 +1,74 @@
+% ==============================================================================
+\section{The projection bound}\label{sec:proj}
+% ==============================================================================
+
+Throughout this section $G=(\mathcal{N},\Sigma,\mathcal{P},S)$ is a grammar in the sense of Definition~\ref{def:mcfg}, $\Delta\subseteq\Sigma$ is a set of letters, and $\pi\colon\Sigma^*\to\Delta^*$ is the homomorphism that erases the letters outside~$\Delta$. For a fact $f=A(u_1,\dots,u_m)$ we write $\abs{f}=\sum_r\abs{u_r}$ for its total length.
+
+\begin{theorem}[projection bound]\label{thm:proj}
+There is a constant $C$, depending on $G$ and $\Delta$, such that for every $w\in L(G)$ there is $w'\in L(G)$ with
+\[
+  \pi(w')=\pi(w)\qquad\text{and}\qquad \abs{w'}\le C\,(\abs{\pi(w)}+1).
+\]
+\end{theorem}
+
+So the letters outside $\Delta$ can always be chosen economically: whatever the word $\pi(w)$ is, it is the projection of a word of the language that is only linearly longer. For a context-free grammar this is seen by removing from a derivation tree every repetition of a nonterminal between which no letter of $\Delta$ is produced. Equivalently, one erases the letters outside $\Delta$ in the grammar and eliminates the $\eps$-rules and the unit rules; every rule of the new grammar stands for a derivation of bounded size in the old one. The proof below follows this plan. The passage to skeletons corresponds to the elimination of empty components in~\cite[Lemma~2.2]{seki}, in which every new rule comes from one rule of the given grammar. What has to be added is a bound for the chains of rules along which the projection does not grow. Such a rule can permute and concatenate the components of a tuple, so a chain cannot be contracted to a single step as for context-free grammars; this is the content of Lemma~\ref{lem:chain}. The argument does not use pumping, and multiple context-free languages need not satisfy the strong form of the pumping lemma~\cite{kkmsy}. We have not found Theorem~\ref{thm:proj} in the literature. For tree transducers there is a related principle, that intermediate trees can be chosen of size linear in the output~\cite{eim}; there the short tree belongs to a pruned image of the given tree language, so it does not give a short word of $L(G)$ itself.
+
+\begin{definition}\label{def:skeleton}
+The \emph{skeleton} of a fact $f=A(u_1,\dots,u_m)$ is $\mathrm{sk}(f)=(A;\pi(u_1),\dots,\pi(u_m))$. Its \emph{weight} is $\rho=\sum_r\abs{\pi(u_r)}$, and $a(f)$ (also written $a(s)$ for $s=\mathrm{sk}(f)$) is the number of indices $r$ with $\pi(u_r)\ne\eps$. A skeleton is \emph{derivable} if it is the skeleton of a derivable fact, and for a derivable skeleton $s$ we let $\mathrm{cost}(s)$ be the least total length of a derivable fact with skeleton~$s$.
+\end{definition}
+
+Let $k$ be the largest dimension of a nonterminal, $r_0$ the largest number of nonterminals in the body of a rule, and $R_0$ the largest number of occurrences of letters of\/ $\Sigma$ in the head of a rule. Let $Z_0$ be the largest value of $\mathrm{cost}(B;\eps,\dots,\eps)$ over all nonterminals $B$ for which the skeleton $(B;\eps,\dots,\eps)$ is derivable. A maximum over an empty set is taken to be $0$. Thus every derivable fact of weight $0$ can be replaced by a derivable fact of the same nonterminal, of weight $0$ and of total length at most $Z_0$.
+
+\begin{lemma}\label{lem:skel}
+Suppose a fact $f$ is obtained by a rule from facts $f_1,\dots,f_n$.
+\begin{enumerate}
+  \item[\textup{(a)}] The skeleton of $f$ is determined by the rule and the skeletons of $f_1,\dots,f_n$.
+  \item[\textup{(b)}] $\abs{f}\le R_0+\sum_i\abs{f_i}$, and the weight of $f$ is $j_0+\sum_i\rho_i$, where $j_0$ is the number of occurrences of letters of\/ $\Delta$ in the head of the rule and $\rho_i$ is the weight of $f_i$.
+  \item[\textup{(c)}] Every non-empty word among the $\pi$-images of the components of each $f_i$ occurs as a factor of the $\pi$-image of exactly one component of $f$. If $j_0=0$ and all $f_i$ but one, say $f_c$, have weight $0$, then every non-empty $\pi$-image of a component of $f$ is a concatenation of non-empty $\pi$-images of components of $f_c$, each of which is used exactly once; in particular $a(f)\le a(f_c)$, and if $a(f)=a(f_c)$ then the non-empty $\pi$-images of the components of $f$ are those of $f_c$, attached to possibly different indices.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each component of $f$ is a word $s_j$ over $\Sigma$ and the variables, in which the variables are replaced by components of the $f_i$, and every variable occurs exactly once in $s_1\cdots s_m$. Since $\pi$ is a homomorphism, $\pi$ of a component of $f$ is the concatenation of the $\pi$-images of the letters and of the components that are substituted. This gives (a), (b) and the first part of (c). Under the hypothesis of the second part only the components of $f_c$ contribute non-empty words, and each of them contributes to exactly one component of $f$.
+\end{proof}
+
+Consider a derivation tree of a fact with skeleton $s$ and weight $\rho\ge1$, with root rule as in Lemma~\ref{lem:skel}. We say the root is of \emph{type~$\beta$} if $j_0=0$ and exactly one child has positive weight; this child then has weight $\rho$. Otherwise the root is of \emph{type~$\alpha$}: then $j_0\ge1$ or at least two children have positive weight, and in both cases all children have weight less than~$\rho$.
+
+\begin{lemma}\label{lem:step}
+\begin{enumerate}
+  \item[\textup{(a)}] If $s$ has a derivation tree whose root is of type $\alpha$, with children of skeletons $t_1,\dots,t_n$, then $\mathrm{cost}(s)\le R_0+\sum_i\mathrm{cost}(t_i)$.
+  \item[\textup{(b)}] If $s$ has a derivation tree whose root is of type $\beta$, and $t$ is the skeleton of the child of positive weight, then $\mathrm{cost}(s)\le R_0+r_0Z_0+\mathrm{cost}(t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Replace each child by a derivable fact of least total length with the same skeleton; for a child of weight $0$ this length is at most $Z_0$. By Lemma~\ref{lem:skel}(a) the rule still produces a fact with skeleton $s$, and Lemma~\ref{lem:skel}(b) bounds its length.
+\end{proof}
+
+\begin{lemma}\label{lem:chain}
+Let $s$ be a derivable skeleton of weight $\rho\ge1$. There are derivable skeletons $s=s^0,s^1,\dots,s^L$ of weight $\rho$, with $L\le k\cdot\abs{\mathcal{N}}\cdot k^k$, such that for $i<L$ the skeleton $s^i$ has a derivation tree whose root is of type $\beta$ and whose child of positive weight has skeleton $s^{i+1}$, and such that $s^L$ has a derivation tree whose root is of type $\alpha$.
+\end{lemma}
+
+\begin{proof}
+Follow a derivation tree of a fact with skeleton $s$ downwards, always moving to the child of positive weight, as long as the current node is of type $\beta$. The tree is finite, so this stops at a node of type $\alpha$, and the skeletons of the nodes visited form a sequence $s^0,\dots,s^L$ with all the properties except the bound on $L$. If $s^i=s^j$ for some $i<j$, the sequence $s^0,\dots,s^i,s^{j+1},\dots,s^L$ has the same properties. So we may assume that the $s^i$ are pairwise distinct.
+
+By Lemma~\ref{lem:skel}(c) the numbers $a(s^0)\le a(s^1)\le\dots\le a(s^L)$ are non-decreasing, and they lie between $1$ and $k$. Consider a maximal run of consecutive indices on which $a$ has a constant value $a_0$. By Lemma~\ref{lem:skel}(c) all skeletons of the run have the same non-empty words, attached to different indices. Such a skeleton is determined by its nonterminal and by an injective map from the $a_0$ non-empty positions of the first skeleton of the run to $\{1,\dots,k\}$, so the run has at most $\abs{\mathcal{N}}\cdot k^k$ members. There are at most $k$ runs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:proj}]
+Let $M=k\cdot\abs{\mathcal{N}}\cdot k^k$ and $K=(M+1)(R_0+r_0Z_0)$. We show by induction on $\rho\ge1$ that every derivable skeleton $s$ of weight $\rho$ satisfies
+\[
+  \mathrm{cost}(s)\le K(2\rho-1).
+\]
+Let $s^0,\dots,s^L$ be as in Lemma~\ref{lem:chain}. By Lemma~\ref{lem:step}(b), $\mathrm{cost}(s)\le M(R_0+r_0Z_0)+\mathrm{cost}(s^L)$. Take a derivation tree for $s^L$ with root of type $\alpha$ and children of skeletons $t_i$ and weights $\rho_i<\rho$. By Lemma~\ref{lem:step}(a), the definition of $Z_0$ and the induction hypothesis,
+\[
+  \mathrm{cost}(s^L)\le R_0+r_0Z_0+\sum_{i\,:\,\rho_i\ge1}K(2\rho_i-1).
+\]
+If $j_0\ge1$, the positive weights have sum at most $\rho-1$, so the last sum is at most $K(2\rho-2)$. If $j_0=0$, at least two weights are positive and their sum is $\rho$, so the last sum is again at most $K(2\rho-2)$. Altogether $\mathrm{cost}(s)\le K+K(2\rho-2)$.
+
+Now let $w\in L(G)$. The fact $S(w)$ has skeleton $(S;\pi(w))$. If $\pi(w)=\eps$ there is a derivable fact $S(w')$ with $\pi(w')=\eps$ and $\abs{w'}\le Z_0$; otherwise there is one with $\pi(w')=\pi(w)$ and $\abs{w'}\le K(2\abs{\pi(w)}-1)$. So $C=2K+Z_0$ works.
+\end{proof}
+
+\begin{remark}
+That the Parikh image of $w'$ can be bounded in this way follows from the semilinearity of multiple context-free languages~\cite{vwj}. Theorem~\ref{thm:proj} is stronger in that it keeps the word $\pi(w)$ itself, and this is what the application to groups needs.
+\end{remark}

@@ -1,0 +1,686 @@
+\input{preamble}
+
+% ==============================================================================
+%  Notation
+% ==============================================================================
+\newcommand{\WP}{\mathrm{WP}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\inv}[1]{{#1}^{-1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\BS}{\mathrm{BS}}
+\newcommand{\PSLt}{\widetilde{\mathrm{PSL}}(2,\R)}
+\newcommand{\Nil}{\mathrm{Nil}}
+\newcommand{\Sol}{\mathrm{Sol}}
+\newcommand{\Kt}{K\mathbin{\widetilde{\times}}I}
+\newcommand{\Rc}{\mathcal{R}}
+
+% Lettered statements of the introduction
+\theoremstyle{plain}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\newtheorem{introcor}[introthm]{Corollary}
+
+\newcommand{\lean}[1]{\textup{\texttt{#1}}}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  \vspace*{-6mm}
+  {\color{black}\rule{\linewidth}{1.6pt}}\\[9pt]
+  {\LARGE\bfseries Subgroup distortion and\\[3pt]
+  multiple context-free word problems}\\[8pt]
+  {\color{black}\rule{\linewidth}{0.6pt}}\\[10pt]
+  {\normalsize\scshape FEI Guoxiang}\\[3pt]
+  {\small\color{MetaGray} Independent Researcher $\cdot$ \href{mailto:gxfguoxiang@gmail.com}{gxfguoxiang@gmail.com}}\\[2pt]
+  {\small\color{MetaGray} ORCID:~\href{https://orcid.org/0009-0002-8510-5794}{0009-0002-8510-5794} $\cdot$ November 2026}
+\end{center}
+
+\vspace{4pt}
+\begin{quote}
+\small
+\noindent\textbf{Abstract.}\enspace
+We prove that a finitely generated group whose word problem is a multiple context-free language has no distorted finitely generated subgroups. This answers a question of Gilman, Kropholler and Schleimer. The proof rests on a property of all multiple context-free languages: every word of the language has the same projection to a fixed set of letters as a word of the language that is only linearly longer than the projection. As consequences, a Baumslag--Solitar group $\BS(m,n)$ has multiple context-free word problem if and only if $\abs m=\abs n=1$, a polycyclic-by-finite group if and only if it is virtually abelian, and the fundamental group of a closed orientable $3$-manifold if and only if every prime summand has geometry $S^3$, $S^2\times\R$ or $\EE^3$; a hyperbolic group with multiple context-free word problem is locally quasiconvex. We also show that the word problem of the lamplighter group $C_p\wr\Z$ ($p\ge2$) is not multiple context-free, and that a metabelian or torsion-free finitely generated soluble group with multiple context-free word problem is virtually abelian.
+
+\vspace{4pt}
+\noindent\textbf{Keywords:}\enspace word problem $\cdot$ multiple context-free language $\cdot$ subgroup distortion $\cdot$ Baumslag--Solitar group $\cdot$ $3$-manifold group $\cdot$ lamplighter group $\cdot$ soluble group.
+
+\vspace{2pt}
+\noindent\textbf{2020 Mathematics Subject Classification:}\enspace 20F10, 68Q45, 20F65, 20F16.
+\end{quote}
+
+% ==============================================================================
+\section{Introduction}
+% ==============================================================================
+
+The word problem of a group with a finite generating set is the language of all words in the generators and their inverses that represent the identity. It is regular exactly for finite groups, and context-free exactly for virtually free groups, by the theorem of Muller and Schupp~\cite{mullerschupp} together with Dunwoody's accessibility theorem~\cite{dunwoody}. Multiple context-free languages were introduced by Seki, Matsumura, Fujii and Kasami~\cite{seki}; they coincide with the languages of linear context-free rewriting systems~\cite{vwj}. Salvati~\cite{salvati} proved that the word problem of $\Z^2$ is multiple context-free, Ho~\cite{ho} extended this to $\Z^n$, and Gebhardt, Meunier and Salvati~\cite{gms} showed that dimension $n$ suffices. Kropholler and Spriano~\cite{ks} proved that the class of groups with multiple context-free word problem is closed under free products and, more generally, under forming fundamental groups of finite graphs of groups with finite edge groups. In the other direction, Gilman, Kropholler and Schleimer~\cite{gks} intersect the word problem with a regular language and show that the result is not semilinear. In this way they exclude the finitely generated virtually nilpotent groups that are not virtually abelian, the fundamental groups of hyperbolic $3$-manifolds of finite volume, and the right-angled Artin groups whose graph lies outside a certain class. Duncan, Elder, Frenkel and Lyu~\cite{defl} prove a substitution lemma for multiple context-free languages and show that a group with multiple context-free word problem has decidable rational subset membership problem~\cite[Section~6]{defl}. The companion paper~\cite{f2z} shows that the word problem of $F_2\times\Z$ is not multiple context-free, which completes the classification of the right-angled Artin groups. An introduction to groups with multiple context-free word problem is given by Gilman~\cite{gilman}.
+
+In the examples of~\cite[Section~4]{gks} the regular language is built from a distorted subgroup that has a sufficiently regular sequence of elements. This led to the following question~\cite[Question~8]{gks}:
+
+\begin{quote}
+Suppose that $G$ has a subgroup $H$ with super-linear distortion. Does this imply that $\WP(G)$ is not MCF?
+\end{quote}
+
+We answer it in the affirmative. The main tool is a statement about arbitrary multiple context-free languages.
+
+\begin{introthm}[projection bound]\label{thm:A}
+Let $L\subseteq\Sigma^*$ be a multiple context-free language, let $\Delta\subseteq\Sigma$, and let $\pi\colon\Sigma^*\to\Delta^*$ be the homomorphism that erases the letters outside~$\Delta$. There is a constant $C$ such that for every $w\in L$ there is $w'\in L$ with
+\[
+  \pi(w')=\pi(w)\qquad\text{and}\qquad\abs{w'}\le C\,(\abs{\pi(w)}+1).
+\]
+\end{introthm}
+
+Let $G$ be a group with a finite generating set $X$, and write $\abs g_X$ for the word length of $g\in G$. A subgroup $H$ with a finite generating set $Y$ is \emph{undistorted} in $G$ if there is a constant $C$ with $\abs h_Y\le C\abs h_X+C$ for all $h\in H$, and \emph{distorted} otherwise. This does not depend on $X$ and~$Y$.
+
+\begin{introthm}[distortion]\label{thm:B}
+If a finitely generated group has multiple context-free word problem, then each of its finitely generated subgroups is undistorted.
+\end{introthm}
+
+So a group with a distorted finitely generated subgroup does not have multiple context-free word problem, whatever the distortion function is. For $m,n\ne0$ let $\BS(m,n)=\langle a,t\mid ta^m\inv t=a^n\rangle$.
+
+\begin{introcor}\label{cor:C}
+The word problem of\/ $\BS(m,n)$ is multiple context-free if and only if\/ $\abs m=\abs n=1$.
+\end{introcor}
+
+\begin{introcor}\label{cor:D}
+A polycyclic-by-finite group has multiple context-free word problem if and only if it is virtually abelian.
+\end{introcor}
+
+\begin{introcor}\label{cor:E}
+A hyperbolic group with multiple context-free word problem is locally quasiconvex: each of its finitely generated subgroups is quasiconvex. In particular, a hyperbolic group that has a finitely generated infinite normal subgroup of infinite index does not have multiple context-free word problem.
+\end{introcor}
+
+The second statement applies to hyperbolic groups constructed by Rips~\cite{rips}. It also applies to the fundamental group of a finite cover of a closed hyperbolic $3$-manifold $M$ that fibres over the circle; such a cover exists by Agol's theorem~\cite{agol}. Since the property passes to finitely generated subgroups (Lemma~\ref{lem:hered}(b)), the word problem of $\pi_1(M)$ is not multiple context-free. This recovers Theorem~9 of~\cite{gks} in the closed case.
+
+\begin{introcor}\label{cor:F}
+Let $M$ be a closed orientable $3$-manifold. The word problem of $\pi_1(M)$ is multiple context-free if and only if every prime summand of $M$ has one of the geometries $S^3$, $S^2\times\R$ and\/ $\EE^3$.
+\end{introcor}
+
+For closed geometric manifolds, Theorem~9 and Remark~10 of~\cite{gks} decide six of the eight geometries: the fundamental group has multiple context-free word problem for $S^3$, $S^2\times\R$ and $\EE^3$, and it does not for $\Nil$, $\Sol$ and $\HH^3$. The geometries $\HH^2\times\R$ and $\PSLt$ are left open in~\cite[Remark~10]{gks}, and manifolds that are not geometric are not discussed there. Corollary~\ref{cor:F} settles these two geometries for closed manifolds and adds the closed manifolds that are reducible or have a non-trivial JSJ decomposition. Its proof uses Theorem~\ref{thm:B} together with the theorem of~\cite{f2z}. For the geometries $\HH^2\times\R$ and $\PSLt$ Theorem~\ref{thm:B} gives nothing, since by a result of Nguyen and Sun~\cite{nguyensun} the fundamental groups in question have no distorted finitely generated subgroups; they contain $F_2\times\Z$. The same argument applies to compact Seifert fibred manifolds with boundary whose base orbifold is hyperbolic (Remark~\ref{rem:h2r}).
+
+The next result concerns a group to which none of the methods mentioned so far applies. The lamplighter group $C_p\wr\Z$ has no distorted finitely generated subgroups~\cite[Theorem~1.2]{davisolshanskii}, we do not see how to obtain a non-semilinear set from its word problem, and the criterion of~\cite{defl} needs an undecidable rational subset membership problem, while this problem is decidable for $C_p\wr\Z$ by~\cite{lsz}.
+
+\begin{introthm}[lamplighter groups]\label{thm:G}
+For every integer $p\ge2$, the word problem of\/ $C_p\wr\Z$ is not multiple context-free.
+\end{introthm}
+
+For soluble groups we combine these results with the structure theorems of Brough and Holt~\cite{broughholt}. The $Gc$-groups that occur in the statement are recalled in Section~\ref{sec:sol}; a $Gc$-group is \emph{proper} if it is not virtually abelian.
+
+\begin{introthm}[soluble groups]\label{thm:H}
+Let $G$ be a finitely generated soluble group with multiple context-free word problem. If $G$ is metabelian or torsion-free, then $G$ is virtually abelian. In general, $G$ is virtually abelian or has a finitely generated subgroup $H$ with an infinite normal torsion subgroup $U$ such that $H/U$ is free abelian or a proper $Gc$-group.
+\end{introthm}
+
+Conversely, every finitely generated virtually abelian group has multiple context-free word problem~\cite{ho,gks}. Theorem~\ref{thm:H} is parallel to a theorem of Brough on poly-context-free groups, that is, groups whose word problem is an intersection of finitely many context-free languages. By~\cite[Theorem~5.2]{brough} a finitely generated soluble poly-context-free group is virtually abelian or has a subgroup $H$ of the kind described in Theorem~\ref{thm:H}, and the second case does not occur if the group is metabelian or torsion-free. That a finitely generated soluble group is poly-context-free if and only if it is virtually abelian is~\cite[Conjecture~5.1]{brough}.
+
+\paragraph{Method.}
+For a context-free grammar Theorem~\ref{thm:A} is obtained by removing from a derivation tree every repetition of a nonterminal between which no letter of $\Delta$ is produced, or by eliminating the $\eps$-rules and the unit rules of the grammar in which the letters outside $\Delta$ are erased. The proof of Theorem~\ref{thm:A} follows the same plan. It replaces subderivations by shorter ones that have the same projection, and it bounds the length of the chains of rules along which the projection does not grow; in a multiple context-free grammar such a rule can permute and concatenate the components of a tuple, and this is where the work lies. We have not found Theorem~\ref{thm:A} in the literature; its relation to known normal forms is discussed after Theorem~\ref{thm:proj}. Theorem~\ref{thm:B} is Theorem~\ref{thm:A} applied to the language of all words $x\,\#\,y$, where $x$ is a word in the generators of the group, $y$ is a word in the generators of the subgroup, and $xy$ represents the identity. Theorem~\ref{thm:G} uses the substitution argument of~\cite{f2z}: in a derivation of a long word, a tuple of factors that carries a constant fraction of the word can be replaced by a fixed short tuple. The words are passes of the lamplighter over an interval with arbitrary lamp patterns, and a counting argument shows that for some pattern no such replacement leaves all lamps switched off.
+
+\paragraph{Open cases.}
+The case of Theorem~\ref{thm:H} that is not decided is the one that involves an infinite normal torsion subgroup. We do not know whether the word problem of a closed surface group of genus at least two is multiple context-free~\cite[Question~11]{gks}; none of the obstructions used here applies to it. These and other questions are collected in Section~\ref{sec:questions}.
+
+\paragraph{Organisation.}
+Section~\ref{sec:prelim} recalls grammars, closure properties and semilinearity. Section~\ref{sec:proj} proves Theorem~\ref{thm:A}. Section~\ref{sec:dist} proves Theorem~\ref{thm:B} and Corollaries~\ref{cor:C}--\ref{cor:F}. Section~\ref{sec:lamp} proves Theorem~\ref{thm:G}, and Section~\ref{sec:sol} treats soluble groups and proves Theorem~\ref{thm:H}. Section~\ref{sec:formal} describes the formalisation in Lean~4 of Theorem~\ref{thm:A}, of the core argument of Theorem~\ref{thm:B} and of Theorem~\ref{thm:G}, and Section~\ref{sec:questions} collects questions.
+
+% ==============================================================================
+\section{Preliminaries}\label{sec:prelim}
+% ==============================================================================
+
+For a word $w$ and a letter $x$ we write $\abs w$ for the length of $w$ and $\abs w_x$ for the number of occurrences of $x$ in $w$. The empty word is $\eps$, and $\N=\{0,1,2,\dots\}$.
+
+\subsection{Grammars}
+
+We use the non-erasing form of multiple context-free grammars, as in~\cite{f2z}. These are the linear context-free rewriting systems of~\cite{vwj}.
+
+\begin{definition}\label{def:mcfg}
+A \emph{grammar} is $G=(\mathcal{N},\Sigma,\mathcal{P},S)$, where $\mathcal{N}$ is a finite set of nonterminals, each $A\in\mathcal{N}$ with a dimension $\dim A\ge1$, where $S\in\mathcal{N}$ has dimension~$1$, and $\mathcal{P}$ is a finite set of rules
+\[
+  A(s_1,\dots,s_m)\leftarrow B_1(x^1_1,\dots,x^1_{m_1}),\ \dots,\ B_n(x^n_1,\dots,x^n_{m_n})\qquad(n\ge0).
+\]
+Here $m=\dim A$, $m_i=\dim B_i$, the $x^i_j$ are pairwise distinct variables, each $s_j$ is a word over $\Sigma$ and these variables, and every variable occurs exactly once in $s_1s_2\cdots s_m$. A \emph{fact} is an expression $A(u_1,\dots,u_m)$ with $u_j\in\Sigma^*$. A fact $A(u_1,\dots,u_m)$ is \emph{derivable} if it is obtained from a rule as above by substituting for the variables of each $B_i$ the components of a derivable fact $B_i(v_1,\dots,v_{m_i})$. A \emph{derivation tree} records this: every node carries a rule and the fact it produces, and its children are the nodes that produce the facts substituted into the body of the rule. The language of $G$ is $L(G)=\{w : S(w)\text{ is derivable}\}$.
+\end{definition}
+
+A language is \emph{$k$-multiple context-free} if it is $L(G)$ for a grammar $G$ all of whose nonterminals have dimension at most $k$, and \emph{multiple context-free} if this holds for some $k$. Every multiple context-free language in the sense of~\cite{seki} is of this form. The definition there allows rules in which a variable of the body does not occur in the head, and by~\cite[Lemma~2.2, condition~(f3)]{seki} every $m$-mcfg is equivalent to an $m$-mcfg without such rules. So the $k$-multiple context-free languages are the languages of the class $k$-MCFL of~\cite{seki}.
+
+\subsection{Closure properties and semilinearity}
+
+The \emph{Parikh map} of an alphabet $\Sigma$ sends a word $w$ to the vector $(\abs w_x)_{x\in\Sigma}\in\N^\Sigma$. A subset of\/ $\N^r$ is \emph{linear} if it has the form $v_0+\N v_1+\dots+\N v_q$ with $v_0,\dots,v_q\in\N^r$, and \emph{semilinear} if it is a finite union of linear sets.
+
+\begin{theorem}[Seki, Matsumura, Fujii and Kasami~\cite{seki}]\label{thm:seki}
+Let $k\ge1$.
+\begin{enumerate}
+  \item[\textup{(a)}] The class of $k$-multiple context-free languages is a full abstract family of languages. In particular it is closed under union, intersection with regular languages, homomorphisms and inverse homomorphisms~\cite[Theorem~3.9]{seki}.
+  \item[\textup{(b)}] The Parikh image of a multiple context-free language is semilinear~\cite[Theorem~3.7]{seki}; this is due to Vijay-Shanker, Weir and Joshi~\cite{vwj}.
+  \item[\textup{(c)}] If $a_1,\dots,a_{2k+1}$ are pairwise distinct letters, the language $\{a_1^e\,a_2^e\cdots a_{2k+1}^e : e\ge1\}$ is not $k$-multiple context-free~\cite[Lemma~3.3]{seki}.
+\end{enumerate}
+\end{theorem}
+
+Semilinearity will be used in the following form, which is how Lemma~4 of~\cite{gks} is applied there.
+
+\begin{lemma}\label{lem:slice}
+Let $L\subseteq\Sigma^*$ be multiple context-free, let $\Rc\subseteq\Sigma^*$ be regular and let $\Delta\subseteq\Sigma$. Then the set of all vectors $(\abs w_x)_{x\in\Delta}$ with $w\in L\cap\Rc$ is a semilinear subset of\/ $\N^\Delta$.
+\end{lemma}
+
+\begin{proof}
+Let $e\colon\Sigma^*\to\Delta^*$ erase the letters outside $\Delta$. By Theorem~\ref{thm:seki}(a) the language $e(L\cap\Rc)$ is multiple context-free. The set in question is its Parikh image, which is semilinear by Theorem~\ref{thm:seki}(b).
+\end{proof}
+
+\begin{lemma}\label{lem:line}
+Let $S\subseteq\N^2$ be semilinear, and suppose that $S$ contains points $(n,m)$ with $n$ arbitrarily large. Then there are $(n_0,m_0)\in S$ and integers $a\ge1$ and $b\ge0$ such that $(n_0+ja,\,m_0+jb)\in S$ for all $j\ge0$. Consequently there is no function $g\colon\N\to\R$ with $g(n)/n\to\infty$ such that $m\ge g(n)$ for all $(n,m)\in S$.
+\end{lemma}
+
+\begin{proof}
+Write $S$ as a finite union of linear sets $v_0+\N v_1+\dots+\N v_q$. If all the vectors $v_1,\dots,v_q$ of all these sets had first coordinate $0$, the first coordinates of the points of $S$ would be bounded. So one of the sets has a vector $v_i=(a,b)$ with $a\ge1$, and we take $(n_0,m_0)=v_0$ for this set. For the second statement note that $(m_0+jb)/(n_0+ja)$ is bounded, while $g(n_0+ja)/(n_0+ja)$ tends to infinity with~$j$.
+\end{proof}
+
+\subsection{Word problems}
+
+Let $G$ be a group and $Y=(y_1,\dots,y_r)$ a finite family of elements that generates~$G$. Repetitions are allowed, and so are members that are trivial or redundant. Let $Y^\pm$ be the alphabet of the $2r$ formal letters $y_i$ and $\inv{y_i}$, with the evident evaluation homomorphism $(Y^\pm)^*\to G$. The \emph{word problem} $\WP(G,Y)$ is the set of all words over $Y^\pm$ that evaluate to the identity, and $\abs g_Y$ is the least length of a word that evaluates to $g$.
+
+\begin{lemma}\label{lem:hered}
+Let $G$ be a group with a finite generating family $X$ such that\/ $\WP(G,X)$ is $k$-multiple context-free.
+\begin{enumerate}
+  \item[\textup{(a)}] $\WP(G,Y)$ is $k$-multiple context-free for every finite generating family $Y$ of\/ $G$.
+  \item[\textup{(b)}] If\/ $Y$ is a finite family of elements of\/ $G$ and $H$ is the subgroup it generates, then\/ $\WP(H,Y)$ is $k$-multiple context-free.
+  \item[\textup{(c)}] If\/ $Z$ is a finite normal subgroup of\/ $G$, then the word problem of\/ $G/Z$ with respect to the image of\/ $X$ is $k$-multiple context-free.
+  \item[\textup{(d)}] Every group that contains $G$ as a subgroup of finite index has multiple context-free word problem.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a), (b) For every letter of\/ $Y^\pm$ choose a word over $X^\pm$ that represents the same element of $G$. This defines a homomorphism $\psi\colon(Y^\pm)^*\to(X^\pm)^*$ with $\WP(H,Y)=\psi^{-1}(\WP(G,X))$, and Theorem~\ref{thm:seki}(a) applies.
+
+(c) For $z\in Z$ fix a word $u_z$ over $X^\pm$ that represents $z$. Let $\$$ be a new letter, let $h_z$ be the homomorphism from $(X^\pm\cup\{\$\})^*$ to $(X^\pm)^*$ that fixes the letters of\/ $X^\pm$ and sends $\$$ to $u_z$, and let $e$ be the homomorphism that erases $\$$. A word $w$ over $X^\pm$ is trivial in $G/Z$ if and only if it represents $\inv z$ in $G$ for some $z\in Z$, that is, if and only if $w\,u_z\in\WP(G,X)$ for some $z$. Hence the word problem of $G/Z$ is
+\[
+  \bigcup_{z\in Z}e\bigl(h_z^{-1}(\WP(G,X))\cap(X^\pm)^*\,\$\bigr),
+\]
+which is $k$-multiple context-free by Theorem~\ref{thm:seki}(a).
+
+(d) This is~\cite[Lemma~3(3)]{gks}, since the multiple context-free languages are closed under homomorphisms, inverse homomorphisms and intersection with regular languages.
+\end{proof}
+
+By (a) we may say that a finitely generated group \emph{has $k$-multiple context-free word problem}, or \emph{has multiple context-free word problem}, without naming the generating family. The word problem of $\Z^n$ is multiple context-free~\cite{salvati,ho,gms}. With (d) it follows that every finitely generated virtually abelian group has multiple context-free word problem, as noted in~\cite{gks}.
+
+\subsection{Derivation trees}
+
+Section~\ref{sec:proj} works directly with Definition~\ref{def:mcfg}. Section~\ref{sec:lamp} uses in addition two lemmas on derivation trees from~\cite{f2z}: a node of a derivation tree determines a factorisation of the generated word in which the components of the fact at this node can be replaced by the components of any other derivable fact of the same nonterminal, and every derivation tree of a word with many letters $x$ has a node whose fact contains a proportion of these letters that is bounded away from $0$ and from $1$. Both are recalled as Lemma~\ref{lem:node}, in the form in which they are used.
+
+\input{sec_proj}
+
+% ==============================================================================
+\section{Distortion}\label{sec:dist}
+% ==============================================================================
+
+Let $G$ be a group with a finite generating family $X$ and $H$ a subgroup with a finite generating family $Y$. Recall that $H$ is \emph{undistorted} in $G$ if there is a constant $C$ such that $\abs h_Y\le C\abs h_X+C$ for all $h\in H$, and \emph{distorted} otherwise. Another choice of $X$ or $Y$ changes the word lengths by bounded factors, so the property does not depend on the choice. There is always a constant $C'$ with $\abs h_X\le C'\abs h_Y$. Hence $H$ is undistorted if and only if the inclusion of $H$ in $G$ is a quasi-isometric embedding for the word metrics.
+
+\begin{theorem}\label{thm:dist}
+Let $G$ be a finitely generated group with multiple context-free word problem and let $H$ be a finitely generated subgroup of\/ $G$. Then $H$ is undistorted in $G$. More precisely, for finite generating families $X$ of\/ $G$ and\/ $Y$ of\/ $H$ there is a constant $C$ such that
+\[
+  \abs h_Y\le C\,(\abs h_X+2)\qquad\text{for all }h\in H.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $\bar Y$ be a copy of the family $Y$, so that the alphabets $X^\pm$ and $\bar Y^\pm$ are disjoint, and let $\#$ be a further letter that represents the identity of $G$. The members of $X$ and $\bar Y$ together with $\#$ form a finite generating family of $G$. Let $W$ be the word problem of $G$ with respect to this family; it is multiple context-free by Lemma~\ref{lem:hered}(a). By Theorem~\ref{thm:seki}(a) the language
+\[
+  L_\#=W\cap(X^\pm)^*\,\#\,(\bar Y^\pm)^*=\{\,x\,\#\,y \;:\; x\in(X^\pm)^*,\ y\in(\bar Y^\pm)^*,\ xy=1\text{ in }G\,\}
+\]
+is multiple context-free. Let $\Delta=X^\pm\cup\{\#\}$, let $\pi$ be the homomorphism that erases the letters of $\bar Y^\pm$, and let $C$ be the constant of Theorem~\ref{thm:proj} for a grammar that generates $L_\#$.
+
+Let $h\in H$. Choose a word $x$ over $X^\pm$ of length $\abs h_X$ that represents $h$ and any word $y$ over $\bar Y^\pm$ that represents $\inv h$. Then $w=x\,\#\,y$ belongs to $L_\#$ and $\pi(w)=x\,\#$. By Theorem~\ref{thm:proj} there is $w'\in L_\#$ with $\pi(w')=x\,\#$ and $\abs{w'}\le C(\abs x+2)$. Since $w'\in(X^\pm)^*\,\#\,(\bar Y^\pm)^*$, we have $w'=x\,\#\,y'$ with $y'\in(\bar Y^\pm)^*$, and $xy'=1$ in $G$. So $y'$ represents $\inv h$, and $\abs h_Y=\abs{\inv h}_Y\le\abs{y'}\le C(\abs h_X+2)$.
+\end{proof}
+
+\begin{remark}\label{rem:products}
+The same argument gives a statement about products of subgroups. Let $H_1,\dots,H_r$ be finitely generated subgroups of a group $G$ with multiple context-free word problem. Then there is a constant $C$ such that every element $g$ of the set $H_1H_2\cdots H_r$ can be written as $g=h_1h_2\cdots h_r$ with $h_i\in H_i$ and $\sum_i\abs{h_i}_{H_i}\le C(\abs g_G+1)$, where the lengths refer to fixed finite generating families. For the proof one uses disjoint alphabets for $G$ and for the $H_i$ and the language of all words $x\,\#\,y_1\,\#\cdots\#\,y_r$ that represent the identity, where $x$ is a word in the generators of $G$ and $y_i$ a word in the generators of $H_i$, and one takes for $x$ a shortest word that represents~$\inv g$.
+\end{remark}
+
+We shall use the following elementary fact.
+
+\begin{lemma}\label{lem:central}
+Let $G$ be a group with an infinite cyclic normal subgroup $\langle z\rangle$ such that $G/\langle z\rangle$ contains a free subgroup of rank $2$. Then $G$ contains a subgroup isomorphic to $F_2\times\Z$.
+\end{lemma}
+
+\begin{proof}
+Every element of $G$ conjugates $z$ to $z$ or to $\inv z$, so the centraliser $C_G(z)$ has index at most $2$ in~$G$. If $u,v$ freely generate a free subgroup of $G/\langle z\rangle$, then $u^2,v^2$ lie in the image of $C_G(z)$ and freely generate a free subgroup. Choose $g_1,g_2\in C_G(z)$ that map to $u^2$ and $v^2$. The subgroup $\langle g_1,g_2\rangle$ is mapped isomorphically onto the free group $\langle u^2,v^2\rangle$, so it is free of rank $2$ and meets $\langle z\rangle$ trivially. As $z$ commutes with $g_1$ and $g_2$, the subgroup $\langle g_1,g_2,z\rangle$ is isomorphic to $F_2\times\Z$.
+\end{proof}
+
+\subsection{Baumslag--Solitar groups and polycyclic groups}
+
+\begin{corollary}[Corollary~\ref{cor:C}]\label{cor:bs}
+The word problem of\/ $\BS(m,n)$ is multiple context-free if and only if\/ $\abs m=\abs n=1$.
+\end{corollary}
+
+\begin{proof}
+The group $\BS(m,n)$ is an HNN extension of the infinite cyclic group $\langle a\rangle$, so $a$ has infinite order.
+
+Let $\abs m\ne\abs n$. Since $\BS(m,n)\cong\BS(n,m)$, we may assume $\abs m<\abs n$. From $ta^{mj}\inv t=a^{nj}$ we get by induction $t^ka^{m^k}t^{-k}=a^{n^k}$ for all $k\ge0$. So $a^{n^k}$ has word length at most $2k+\abs m^k$ in $\BS(m,n)$ and word length $\abs n^k$ in $\langle a\rangle$. The quotient of these numbers is unbounded, so $\langle a\rangle$ is distorted, and Theorem~\ref{thm:dist} applies. For $1\le m<n$ the word length of $a^N$ in $\BS(m,n)$ is in fact comparable to $\log(\abs N+1)$, by~\cite[Theorem~3.2]{burilloelder}.
+
+Let $\abs m=\abs n\ge2$. Then $ta^n\inv t=a^{\pm n}$, so $\langle a^n\rangle$ is an infinite cyclic normal subgroup. The quotient is $\langle a,t\mid a^n\rangle\cong C_{\abs n}*\Z$, in which $t$ and $at\inv a$ freely generate a free subgroup. By Lemma~\ref{lem:central} the group contains $F_2\times\Z$, and its word problem is not multiple context-free by~\cite{f2z} and Lemma~\ref{lem:hered}(b). More is true: by~\cite[Proposition~2.6]{levitt} the group has a subgroup of finite index that is isomorphic to $F_r\times\Z$ for some $r>1$.
+
+Let $\abs m=\abs n=1$. Then $a$ and $t^2$ generate a subgroup of index $2$ that is isomorphic to $\Z^2$, and the word problem is multiple context-free by~\cite{salvati} and Lemma~\ref{lem:hered}(d).
+\end{proof}
+
+\begin{corollary}[Corollary~\ref{cor:D}]\label{cor:poly}
+A polycyclic-by-finite group has multiple context-free word problem if and only if it is virtually abelian.
+\end{corollary}
+
+\begin{proof}
+A polycyclic-by-finite group is finitely generated, and if it is virtually abelian its word problem is multiple context-free by~\cite{ho} and Lemma~\ref{lem:hered}(d). Conversely, let $G$ be polycyclic-by-finite and not virtually abelian. It has a polycyclic subgroup of finite index, which is not virtually abelian, and by~\cite[Lemma~3.2]{broughholt} this subgroup has a subgroup isomorphic to a proper $Gc$-group. By Proposition~\ref{prop:gc} below and Lemma~\ref{lem:hered}(b) the word problem of $G$ is not multiple context-free.
+\end{proof}
+
+The proof of Proposition~\ref{prop:gc} uses Theorem~\ref{thm:dist} and, for virtually nilpotent groups, the result of~\cite{gks}. The latter can also be reduced to Theorem~\ref{thm:dist}.
+
+\begin{remark}\label{rem:nilpotent}
+Let $G$ be a finitely generated nilpotent group that is not virtually abelian. By~\cite[Lemma~6]{gks} there are $g\in G$ and an element $h$ of the second centre of $G$ such that $z=[g,h]$ has infinite order. Since $z$ is central, $[g^i,h^j]=z^{ij}$ for all $i,j\ge0$. So $z^{n^2}$ has word length at most $4n$ with respect to a generating family that contains $g$ and $h$, and $\langle z\rangle$ is distorted; see~\cite{osin} for the distortion of subgroups of nilpotent groups. With Lemma~\ref{lem:hered}(b) this gives another proof of the result of~\cite[Corollary~1]{gks} that a finitely generated virtually nilpotent group with multiple context-free word problem is virtually abelian.
+\end{remark}
+
+\subsection{Hyperbolic groups and lattices}
+
+\begin{corollary}[Corollary~\ref{cor:E}]\label{cor:hyp}
+Let $G$ be a hyperbolic group with multiple context-free word problem. Then every finitely generated subgroup of\/ $G$ is quasiconvex, and every finitely generated normal subgroup of\/ $G$ is finite or has finite index.
+\end{corollary}
+
+\begin{proof}
+Let $H$ be a finitely generated subgroup. By Theorem~\ref{thm:dist} the inclusion of $H$ in $G$ is a quasi-isometric embedding, and by~\cite[Proposition~3.3]{kapovich} this means that $H$ is quasiconvex. A quasiconvex normal subgroup of a hyperbolic group is finite or has finite index; this is proved in~\cite{abc}, see~\cite[p.~2]{kapovich}.
+\end{proof}
+
+Rips~\cite{rips} constructed, for every finitely presented group $Q$, a hyperbolic group $\Gamma$ with a finitely generated normal subgroup $N$ such that $\Gamma/N\cong Q$. For $Q=\Z^2$ the subgroup $N$ is infinite and has infinite index~\cite[p.~2]{kapovich}, so the word problem of $\Gamma$ is not multiple context-free. Let $M$ be a closed hyperbolic $3$-manifold. By~\cite[Theorem~9.2]{agol} a finite cover of $M$ fibres over the circle. The fundamental group of the fibre is a finitely generated infinite normal subgroup of infinite index in the fundamental group of the cover, which is a hyperbolic group. With Lemma~\ref{lem:hered}(b) we see again that the word problem of $\pi_1(M)$ is not multiple context-free~\cite[Theorem~9]{gks}.
+
+\begin{example}\label{ex:sln}
+Let $n\ge3$ and let $u\in\mathrm{SL}_n(\Z)$ be a unipotent element of infinite order. By the theorem of Lubotzky, Mozes and Raghunathan~\cite{lmr} the word length of $u^j$ in $\mathrm{SL}_n(\Z)$ is $O(\log j)$ for $j\ge2$. So $\langle u\rangle$ is distorted, and the word problem of\/ $\mathrm{SL}_n(\Z)$ is not multiple context-free.
+\end{example}
+
+\subsection{Three-manifold groups}
+
+We use the standard terminology for $3$-manifolds, as in~\cite{afw}. A closed orientable $3$-manifold $M$ is a connected sum of prime manifolds, its \emph{prime summands}, and $\pi_1(M)$ is the free product of their fundamental groups; a prime summand is irreducible or homeomorphic to $S^2\times S^1$~\cite[Section~1.1]{afw}. A compact $3$-manifold is \emph{hyperbolic} if its interior carries a complete hyperbolic metric of finite volume, and \emph{geometric} if its interior carries a geometric structure modelled on one of the eight geometries $S^3$, $\EE^3$, $\HH^3$, $S^2\times\R$, $\HH^2\times\R$, $\PSLt$, $\Nil$ and $\Sol$. We write $\Kt$ for the twisted $I$-bundle over the Klein bottle. The base orbifold of a compact orientable Seifert fibred manifold is a compact $2$-orbifold whose only singular points are cone points: reflector curves come from fibred solid Klein bottles~\cite[Section~3]{scott}, which do not occur in an orientable manifold. We call a compact $2$-orbifold, with or without boundary, \emph{hyperbolic} if its orbifold Euler characteristic is negative. A torus bundle over the circle with monodromy $A\in\mathrm{SL}_2(\Z)$ is called \emph{Anosov} if $A$ has two distinct real eigenvalues.
+
+The following statements are quoted from~\cite[Sections~1.5 and~1.6]{afw}.
+\begin{enumerate}
+  \item[\textup{(1)}] \cite[Theorem~1.14]{afw}: a compact orientable irreducible $3$-manifold $N$ with empty or toroidal boundary contains disjoint embedded incompressible tori $T_1,\dots,T_k$ such that every component of $N$ cut along $T_1\cup\dots\cup T_k$ is hyperbolic or Seifert fibred.
+  \item[\textup{(2)}] \cite[Theorem~1.15]{afw}: if $N$ is as in \textup{(1)} and $N'\to N$ is a finite cover, then $N'$ is Seifert fibred if and only if $N$ is.
+  \item[\textup{(3)}] \cite[Theorem~1.17]{afw}: a compact orientable $3$-manifold with empty or toroidal boundary, other than $S^1\times D^2$, $T^2\times I$ and $\Kt$, is Seifert fibred if and only if it is geometric with one of the geometries $S^3$, $\EE^3$, $S^2\times\R$, $\HH^2\times\R$, $\PSLt$ and\/ $\Nil$.
+  \item[\textup{(4)}] \cite[Theorem~1.18 and the discussion before it]{afw}: a torus bundle over the circle is Seifert fibred if its monodromy is not Anosov, and it has the geometry $\Sol$ if its monodromy is Anosov.
+  \item[\textup{(5)}] \cite[Table~1]{afw}: the fundamental group of a closed orientable geometric manifold $N$ is finite for the geometry $S^3$, infinite cyclic or infinite dihedral for $S^2\times\R$, and virtually\/ $\Z^3$ for $\EE^3$. For the geometry $\Nil$ it is virtually nilpotent but not virtually\/ $\Z^3$. For the geometry $\Sol$, the manifold $N$ or a double cover of $N$ is a torus bundle with Anosov monodromy. For the geometries $\HH^2\times\R$ and $\PSLt$, a finite cover of $N$ is a circle bundle over a surface of negative Euler characteristic.
+  \item[\textup{(6)}] \cite[Section~1.6]{afw}: in the fundamental group of a Seifert fibred manifold that does not have the geometry $S^3$, the class of a regular fibre generates an infinite cyclic normal subgroup.
+\end{enumerate}
+
+\begin{lemma}\label{lem:anosov}
+Let $A\in\mathrm{SL}_2(\Z)$ have two distinct real eigenvalues. Then the subgroup\/ $\Z^2$ is distorted in\/ $\Z^2\rtimes_A\Z$.
+\end{lemma}
+
+\begin{proof}
+The eigenvalues are $\lambda$ and $\inv\lambda$ with $\abs\lambda>1$, and they are irrational, since a rational eigenvalue of $A$ would be $\pm1$. So no eigenvector of $A$ lies in $\Z^2$. Let $t$ be the generator of\/ $\Z$ that acts by $A$, and let $e\in\Z^2$ be a basis vector. The element $t^ne\,t^{-n}=A^ne$ has word length at most $2n+1$ in $\Z^2\rtimes_A\Z$. Its component in the eigenspace of $\lambda$ is non-zero and grows like $\abs\lambda^n$, so its word length in $\Z^2$ grows exponentially.
+\end{proof}
+
+For the fundamental groups of torus bundles see also~\cite[Proposition~1.2(4)]{nguyensun}.
+
+\begin{lemma}\label{lem:seifert}
+Let $N$ be a compact orientable Seifert fibred $3$-manifold whose base orbifold is hyperbolic. Then $\pi_1(N)$ contains a subgroup isomorphic to $F_2\times\Z$.
+\end{lemma}
+
+\begin{proof}
+By \textup{(6)} the class of a regular fibre generates an infinite cyclic normal subgroup of $\pi_1(N)$, and the quotient is the orbifold fundamental group of the base~\cite[Lemma~3.2]{scott}. We show that the orbifold fundamental group of the base orbifold $X$ contains a free subgroup of rank $2$; then Lemma~\ref{lem:central} applies. If $X$ is closed, it is finitely covered by a closed surface~\cite[Section~2, Theorem~2.5]{scott}, which has negative Euler characteristic. If $X$ has non-empty boundary, its orbifold fundamental group is the free product of a free group and of one finite cyclic group for each cone point. Such a free product contains a free subgroup of rank $2$ unless it is cyclic or isomorphic to $C_2*C_2$, and in these cases $X$ is a disc with at most one cone point, an annulus, a M\"obius band or a disc with two cone points of order $2$, so its orbifold Euler characteristic is not negative.
+\end{proof}
+
+\begin{corollary}[Corollary~\ref{cor:F}]\label{cor:3m}
+For a closed orientable $3$-manifold $M$ the following are equivalent:
+\begin{enumerate}
+  \item[\textup{(i)}] the word problem of\/ $\pi_1(M)$ is multiple context-free;
+  \item[\textup{(ii)}] every prime summand of\/ $M$ has one of the geometries $S^3$, $S^2\times\R$ and\/ $\EE^3$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(ii)$\Rightarrow$(i): By \textup{(5)} the fundamental groups of the prime summands are finitely generated and virtually abelian. (The only orientable prime manifold with the geometry $S^2\times\R$ is $S^2\times S^1$; the manifold $\mathbb{RP}^3\#\,\mathbb{RP}^3$ has this geometry as well, but it is not prime, see~\cite[p.~457]{scott}.) They have multiple context-free word problem by~\cite{ho} and Lemma~\ref{lem:hered}(d), and so has their free product $\pi_1(M)$ by~\cite[Theorem~4.4]{ks}.
+
+(i)$\Rightarrow$(ii): Let $P$ be a prime summand that has none of the three geometries. Then $P$ is not $S^2\times S^1$, so $P$ is irreducible. The group $\pi_1(P)$ is a free factor of $\pi_1(M)$. It suffices to find a finitely generated subgroup $Q$ of $\pi_1(P)$ that has a distorted finitely generated subgroup or contains $F_2\times\Z$. Indeed, the word problem of such a group $Q$ is not multiple context-free by Theorem~\ref{thm:dist} or by~\cite{f2z}, and $Q$ is a finitely generated subgroup of $\pi_1(M)$, so Lemma~\ref{lem:hered}(b) applies. We go through the cases.
+
+\emph{$P$ has geometry $\Nil$.} By \textup{(5)} the group $\pi_1(P)$ is virtually nilpotent and not virtually\/ $\Z^3$. It is not virtually abelian, as noted in~\cite[Remark~10]{gks}: since $P$ is closed and aspherical, a free abelian subgroup of finite index in $\pi_1(P)$ would have rank $3$. A nilpotent subgroup $Q$ of finite index has a distorted cyclic subgroup by Remark~\ref{rem:nilpotent}.
+
+\emph{$P$ has geometry $\Sol$.} By \textup{(5)} the group $\pi_1(P)$ has a subgroup $Q$ of index at most $2$ of the form $\Z^2\rtimes_A\Z$ with $A$ Anosov, and Lemma~\ref{lem:anosov} applies.
+
+\emph{$P$ has geometry $\HH^3$.} A finite cover of $P$ fibres over the circle~\cite[Theorem~9.2]{agol}, and the fundamental group of the fibre is exponentially distorted in $\pi_1(P)$~\cite[Proposition~1.2(3)]{nguyensun}.
+
+\emph{$P$ has geometry $\HH^2\times\R$ or\/ $\PSLt$.} By \textup{(5)} a finite cover $P'$ of $P$ is a circle bundle over a closed surface $F$ of negative Euler characteristic. The exact homotopy sequence of the bundle shows that the class of the fibre generates an infinite cyclic normal subgroup of $\pi_1(P')$ with quotient $\pi_1(F)$. As $\pi_1(F)$ contains a free subgroup of rank $2$, the group $\pi_1(P')$ contains $F_2\times\Z$ by Lemma~\ref{lem:central}.
+
+\emph{$P$ is not geometric.} Let $T_1,\dots,T_k$ be tori as in \textup{(1)}. If $k=0$, then $P$ is hyperbolic or Seifert fibred, and in the second case geometric by \textup{(3)}. So $k\ge1$. Every piece has non-empty boundary, and its fundamental group embeds in $\pi_1(P)$ because the tori are incompressible.
+
+Suppose that some piece $N$ is hyperbolic. A finite cover of $N$ fibres over the circle~\cite[Corollary~1.8]{wise}, see also~\cite[Corollary~5.5]{afw}, and the fundamental group of the fibre is exponentially distorted in $Q=\pi_1(N)$~\cite[Proposition~1.2(3)]{nguyensun}. Alternatively, the word problem of $\pi_1(N)$ is not multiple context-free by~\cite[Theorem~9]{gks}.
+
+Suppose that no piece is hyperbolic. Then all pieces are Seifert fibred. If the base orbifold of some piece $N$ is hyperbolic, then $\pi_1(N)$ contains $F_2\times\Z$ by Lemma~\ref{lem:seifert}. Otherwise the base orbifold of every piece has non-empty boundary and non-negative orbifold Euler characteristic. Since its only singular points are cone points, it is then an annulus or a M\"obius band without cone points, or a disc with two cone points of order $2$, or a disc with at most one cone point. In the last case the piece is a solid torus, which is excluded because its boundary is compressible. In the other cases the piece is $T^2\times I$ or $\Kt$. A closed manifold that is a union of such pieces along boundary tori is a torus bundle over the circle or a union of two copies of $\Kt$. The manifold $\Kt$ is doubly covered by $T^2\times I$, and this covering is trivial over the boundary torus. So if $P$ is a union of two copies of $\Kt$, the two coverings fit together to a double cover $P'$ of $P$ that is a union of two copies of $T^2\times I$ along their boundary tori, hence a torus bundle. In both cases $P$ or a double cover $P'$ of $P$ is a torus bundle. If its monodromy is not Anosov, the torus bundle is Seifert fibred by \textup{(4)}, hence $P$ is Seifert fibred by \textup{(2)} and geometric by \textup{(3)}, contrary to the assumption. Suppose its monodromy is Anosov. If $P$ itself is the torus bundle, then $P$ has the geometry $\Sol$ by \textup{(4)}, again contrary to the assumption. If the torus bundle is the double cover $P'$, its fundamental group $Q$ has a distorted subgroup by Lemma~\ref{lem:anosov}.
+\end{proof}
+
+\begin{remark}\label{rem:h2r}
+By~\cite[Proposition~1.2(1)]{nguyensun} all finitely generated subgroups of the fundamental group of a compact manifold with empty or toroidal boundary and geometry $\HH^2\times\R$ or $\PSLt$ are undistorted. So Theorem~\ref{thm:dist} alone does not decide these two geometries, and the proof of Corollary~\ref{cor:3m} needs the theorem of~\cite{f2z}. Lemma~\ref{lem:seifert} does not require $N$ to be closed. It also shows that the fundamental group of a compact orientable Seifert fibred manifold with non-empty boundary and hyperbolic base orbifold does not have multiple context-free word problem.
+\end{remark}
+
+\input{sec_lamp}
+
+% ==============================================================================
+\section{Soluble groups}\label{sec:sol}
+% ==============================================================================
+
+\subsection{Free abelian subgroups of large rank}
+
+\begin{lemma}\label{lem:zn}
+If $n\ge2k$, the word problem of\/ $\Z^n$ is not $k$-multiple context-free.
+\end{lemma}
+
+\begin{proof}
+Let $x_1,\dots,x_n$ be a basis of $\Z^n$, written multiplicatively, and consider the generating family
+\[
+  y_0=x_1,\qquad y_i=\inv{x_i}\,x_{i+1}\ \ (1\le i\le n-1),\qquad y_n=\inv{x_n}.
+\]
+Suppose that the word problem of\/ $\Z^n$ is $k$-multiple context-free. By Lemma~\ref{lem:hered}(a) so is the word problem $W$ with respect to $y_0,\dots,y_n$. The element $y_0^{e_0}y_1^{e_1}\cdots y_n^{e_n}$ is $x_1^{e_0-e_1}x_2^{e_1-e_2}\cdots x_n^{e_{n-1}-e_n}$. Hence
+\[
+  W\cap y_0^*\,y_1^*\cdots y_n^*=\{\,y_0^e\,y_1^e\cdots y_n^e : e\ge0\,\}.
+\]
+Intersect with the regular language of all words that begin with $y_0$, and erase the letters $y_i$ with $i>2k$; there are $n+1\ge2k+1$ letters. By Theorem~\ref{thm:seki}(a) the language $\{y_0^e\,y_1^e\cdots y_{2k}^e : e\ge1\}$ is then $k$-multiple context-free, which contradicts Theorem~\ref{thm:seki}(c).
+\end{proof}
+
+\begin{corollary}\label{cor:zinf}
+A finitely generated group that contains a subgroup isomorphic to $\Z^n$ for every $n$ does not have multiple context-free word problem. In particular this holds for groups that contain a free abelian group\/ $\Z^\infty$ of countably infinite rank, and for\/ $\Z\wr\Z$.
+\end{corollary}
+
+\begin{proof}
+If the word problem is $k$-multiple context-free, then so is the word problem of the subgroup $\Z^{2k}$, by Lemma~\ref{lem:hered}(b). This contradicts Lemma~\ref{lem:zn}. The base group of\/ $\Z\wr\Z$ is free abelian of infinite rank.
+\end{proof}
+
+\begin{remark}\label{rem:zwrz}
+For\/ $\Z\wr\Z$ Theorem~\ref{thm:dist} gives a second proof. Let $A$ be a finitely generated abelian group. By the theorem of Davis and Olshanskii~\cite[Theorem~1.2]{davisolshanskii}, every finitely generated subgroup of $A\wr\Z$ is undistorted if $A$ is finite, while for infinite $A$ the group $A\wr\Z$ has distorted finitely generated subgroups. For instance, if $a$ and $b$ are the standard generators of\/ $\Z\wr\Z$, the subgroup $\langle b,[a,b]\rangle$ has quadratic distortion~\cite[Corollary~1.4]{davisolshanskii}. So Theorem~\ref{thm:dist} excludes $\Z\wr\Z$, and it gives nothing for the groups $C_p\wr\Z$ of Section~\ref{sec:lamp}.
+\end{remark}
+
+\subsection{\texorpdfstring{$Gc$}{Gc}-groups}
+
+We recall the groups introduced by Brough and Holt~\cite[Section~2.1.1]{broughholt}. Let $s\ge1$ and let $c=(c_0,\dots,c_s)\in\Z^{s+1}$ with $c_0\ne0$, $c_s\ne0$ and $\gcd(c_0,\dots,c_s)=1$. Then $G(c)$ is the group with generators $\alpha,\beta$ and relations
+\[
+  [\beta,\beta^{\alpha^i}]=1\ \ (i\in\Z),\qquad \beta^{c_0}\,(\beta^{\alpha})^{c_1}\cdots(\beta^{\alpha^s})^{c_s}=1 ,
+\]
+where $\beta^{\alpha^i}=\alpha^{-i}\beta\,\alpha^{i}$. These groups are called \emph{$Gc$-groups}, and a $Gc$-group is \emph{proper} if it is not virtually abelian. The other convention for conjugation gives the same group, with $\inv\alpha$ in place of $\alpha$. Put
+\[
+  p(x)=c_0+c_1x+\dots+c_sx^s,\qquad R=\Z[x,\inv x]/(p).
+\]
+Let $\Gamma(c)$ be the semidirect product of the additive group of $R$ with an infinite cyclic group: its elements are the pairs $(r,i)\in R\times\Z$, with the product $(r,i)(r',j)=(r+x^{-i}r',\,i+j)$. We identify $r\in R$ with $(r,0)$ and put $\tau=(0,1)$, so that $\inv\tau\,r\,\tau=xr$. Let $\beta_i=\beta^{\alpha^i}$, and let $B$ be the normal closure of $\beta$ in $G(c)$.
+
+\begin{lemma}\label{lem:gc}
+\begin{enumerate}
+  \item[\textup{(a)}] There is an isomorphism $\varphi\colon G(c)\to\Gamma(c)$ with $\varphi(\alpha)=\tau$ and $\varphi(\beta)=1\in R$. It maps $B$ onto $R$ and $\beta_i$ to $x^i$.
+  \item[\textup{(b)}] The additive group of $R$ is torsion-free, and $1,x,\dots,x^{s-1}$ are linearly independent over $\Z$ in $R$.
+  \item[\textup{(c)}] $G(c_0,c_1,\dots,c_s)$ is isomorphic to $G(c_s,c_{s-1},\dots,c_0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In $\Gamma(c)$ we have $\tau^{-i}\cdot1\cdot\tau^{i}=x^i$. These elements commute, and $\sum_ic_ix^i=0$ in $R$. So the relations of $G(c)$ hold and $\varphi$ exists; it is surjective because the elements $x^i$ generate the additive group of $R$. The subgroup generated by the $\beta_i$ contains $\beta$ and is normalised by $\alpha$, so it is $B$. The relations $[\beta,\beta_i]=1$ and their conjugates by powers of $\alpha$ show that $B$ is abelian. Hence $x^i\mapsto\beta_i$ defines a homomorphism $\psi$ from the additive group of\/ $\Z[x,\inv x]$ onto $B$. It maps $x^jp$ to $\alpha^{-j}\bigl(\prod_i\beta_i^{c_i}\bigr)\alpha^{j}=1$, so it factors through $R$, and $\varphi\circ\psi$ is the identity of $R$. Thus $\varphi$ maps $B$ isomorphically onto $R$. Every element of $G(c)$ has the form $b\,\alpha^j$ with $b\in B$, and $\varphi(b\,\alpha^j)=(\varphi(b),j)$. So $\varphi$ is injective.
+
+(b) Let $f\in\Z[x,\inv x]$ and let $m\ne0$ be an integer such that $mf=pg$ for some $g\in\Z[x,\inv x]$. Multiplying by a power of $x$ we may assume that $f$ and $g$ are polynomials. As $p$ is primitive, Gauss's lemma shows that the content of $pg$ is the content of $g$. So $m$ divides $g$, and $f\in(p)$. For the second statement define the width of a non-zero Laurent polynomial as the difference between its highest and its lowest exponent. The width of a product is the sum of the widths, and $p$ has width $s$ because $c_0c_s\ne0$. So every non-zero element of the ideal $(p)$ has width at least $s$, while a non-zero integer combination of $1,x,\dots,x^{s-1}$ has width at most $s-1$.
+
+(c) Let $c^*=(c_s,\dots,c_0)$ and $p^*(x)=\sum_ic_{s-i}x^i$. The ring automorphism $\iota$ of\/ $\Z[x,\inv x]$ with $\iota(x)=\inv x$ maps $p^*$ to $x^{-s}p$. So it induces an isomorphism from $\Z[x,\inv x]/(p^*)$ to $R$, again called $\iota$, with $\iota(xr)=\inv x\,\iota(r)$. Then $(r,i)\mapsto(\iota(r),-i)$ is an isomorphism from $\Gamma(c^*)$ to $\Gamma(c)$, and (a) applies to both groups.
+\end{proof}
+
+The polynomial $p^*$ of part (c) is $x^sp(1/x)$. Its roots, in any field, are the inverses of the roots of $p$. Note that the roots of $p$ are non-zero, because $c_0\ne0$.
+
+\begin{proposition}\label{prop:gc}
+The word problem of a proper $Gc$-group is not multiple context-free.
+\end{proposition}
+
+\begin{proof}
+Let $G(c)$ be a proper $Gc$-group, and identify it with $\Gamma(c)$ by Lemma~\ref{lem:gc}(a). Let $M\subseteq R$ be the set of all integer combinations of $1,x,\dots,x^{s-1}$. By Lemma~\ref{lem:gc}(b) the subgroup $H_0=\langle\beta_0,\dots,\beta_{s-1}\rangle$ is free abelian with basis $\beta_0,\dots,\beta_{s-1}$. It corresponds to $M$, and the element $\sum_{i<s}d_ix^i$ of $M$ has word length $\sum_i\abs{d_i}$ in $H_0$. In $R$ we have $c_sx^s=-\sum_{i<s}c_ix^i$, hence $c_sx\cdot M\subseteq M$ and
+\begin{equation}\label{eq:power}
+  c_s^{\,n}\,x^{n+s-1}\in M\qquad\text{for all }n\ge0.
+\end{equation}
+If $\theta$ is a root of $p$ in a field $K$, then $x\mapsto\theta$ defines a ring homomorphism from $R$ to $K$. We distinguish three cases. The first two cases do not use that $G(c)$ is proper.
+
+\emph{Case I: $p$ has a complex root $\lambda$ with $\abs\lambda\ne1$.} By Lemma~\ref{lem:gc}(c) and the remark after it we may assume $\abs\lambda>1$. Let $z_n=c_s^{\,n}x^{n+s-1}$. As an element of $G(c)$ it is $\alpha^{-(n+s-1)}\beta^{c_s^n}\alpha^{n+s-1}$, so its word length with respect to $\alpha,\beta$ is at most $2(n+s)+\abs{c_s}^n$. By~\eqref{eq:power} we can write $z_n=\sum_{i<s}d_ix^i$ with $d_i\in\Z$. Evaluating at $x=\lambda$ gives
+\[
+  \abs{c_s}^n\abs\lambda^{n+s-1}\le\sum_{i<s}\abs{d_i}\,\abs\lambda^i\le\abs\lambda^{s-1}\sum_{i<s}\abs{d_i}.
+\]
+So the word length of $z_n$ in $H_0$ is at least $\abs{c_s\lambda}^n$. The quotient of $\abs{c_s\lambda}^n$ and $2(n+s)+\abs{c_s}^n$ tends to infinity with $n$, because $\abs{c_s}\ge1$ and $\abs\lambda>1$. So $H_0$ is distorted in $G(c)$, and Theorem~\ref{thm:dist} applies.
+
+\emph{Case II: $\abs{c_s}\ge2$ or $\abs{c_0}\ge2$.} By Lemma~\ref{lem:gc}(c) we may assume that a prime $q$ divides $c_s$. We first show:
+\begin{equation}\label{eq:qadic}
+  \text{if $m\ge1$ and $n\ge0$ are integers with $m\,x^n\in M$, then $m\ge q^{(n-s+1)/s}$.}
+\end{equation}
+Let $\abs{\cdot}_q$ be the absolute value on an algebraic closure of the field of $q$-adic numbers, with $\abs q_q=1/q$, and write $p=c_s\prod_{j=1}^s(x-\theta_j)$ over this field. For a polynomial $f$ let $\lVert f\rVert$ be the largest absolute value of its coefficients. By Gauss's lemma $\lVert fg\rVert=\lVert f\rVert\,\lVert g\rVert$, and $\lVert x-\theta\rVert=\max(1,\abs\theta_q)$. Since $p$ is primitive, $\lVert p\rVert=1$, so
+\[
+  \prod_{j=1}^s\max(1,\abs{\theta_j}_q)=\abs{c_s}_q^{-1}\ge q .
+\]
+Hence some root $\theta=\theta_j$ has $\abs\theta_q\ge q^{1/s}$. Now let $m\,x^n=\sum_{i<s}d_ix^i$ in $R$ with $d_i\in\Z$. Evaluating at $x=\theta$ and using $\abs{d_i}_q\le1$ we get $\abs m_q\abs\theta_q^{\,n}\le\max_{i<s}\abs\theta_q^{\,i}=\abs\theta_q^{\,s-1}$. If $n\ge s-1$, this gives $\abs m_q\le\abs\theta_q^{-(n-s+1)}\le q^{-(n-s+1)/s}$, and $m\ge\abs m_q^{-1}$ gives~\eqref{eq:qadic}. If $n<s-1$, the right-hand side of~\eqref{eq:qadic} is less than $1$ and there is nothing to prove.
+
+Suppose now that the word problem of $G(c)$ is multiple context-free. Consider the generating family $\alpha,\beta,\gamma,\delta$ with $\gamma=\alpha$ and $\delta=\beta$, and let $W$ be the word problem with respect to it, which is multiple context-free by Lemma~\ref{lem:hered}(a). Let
+\[
+  \Rc=(\inv\gamma)^*\,\delta^+\,\gamma^*\,\prod_{i=0}^{s-1}\Bigl((\alpha^{-i}\beta\,\alpha^{i})^*\cup(\alpha^{-i}\inv\beta\,\alpha^{i})^*\Bigr),
+\]
+a regular language. A word of $\Rc$ has the form $\gamma^{-n}\delta^m\gamma^{n'}v$ with $m\ge1$, where $v$ belongs to the product. The prefix $\gamma^{-n}\delta^m\gamma^{n'}$ represents $\alpha^{-n}\beta^m\alpha^{n'}=(m\,x^n,\,n'-n)$. The word $v$ represents an element of $M$, and every element of $M$ is represented by such a word. So $\gamma^{-n}\delta^m\gamma^{n'}v$ belongs to $W$ if and only if $n'=n$ and $v$ represents $-m\,x^n$. Therefore the set of all pairs $(\abs w_{\inv\gamma},\abs w_\delta)$ with $w\in W\cap\Rc$ is
+\[
+  S=\{\,(n,m) : m\ge1,\ m\,x^n\in M\,\},
+\]
+and $S$ is semilinear by Lemma~\ref{lem:slice}. By~\eqref{eq:power} it contains the points $(n,\abs{c_s}^{n-s+1})$ for all $n\ge s-1$. By~\eqref{eq:qadic} every point $(n,m)$ of $S$ satisfies $m\ge q^{(n-s+1)/s}$. This contradicts Lemma~\ref{lem:line}.
+
+\emph{Case III: all complex roots of $p$ have absolute value $1$ and $\abs{c_0}=\abs{c_s}=1$.} Then $p$ or $-p$ is a monic integer polynomial with non-zero constant term, and by Kronecker's theorem~\cite{kronecker} (see~\cite[Section~1]{smyth}) all its roots are roots of unity. Since $c_s=\pm1$ and $c_0=\pm1$, we have $x^s\in M$ and $\inv x\in M$, so $xM\subseteq M$ and $\inv xM\subseteq M$. Hence $R=M$ is free abelian of rank $s$. Multiplication by $x$ is an automorphism $A$ of $R$ with $p(A)=0$, so the eigenvalues of $A$ are roots of unity. Choose $r\ge1$ such that all eigenvalues of $A^r$ are equal to $1$, and put $U=A^r-1$; then $U^s=0$. Let $N=\langle B,\alpha^r\rangle$, a subgroup of index $r$ in $G(c)$. The subgroups $U^jR$ are normal in $N$, the commutator subgroup of $N$ lies in $UR$, and $[U^jR,N]\subseteq U^{j+1}R$ for all $j$, because $A^{ri}-1$ is divisible by $A^r-1$ for every integer $i$. So $N$ is nilpotent. Thus $G(c)$ is finitely generated, virtually nilpotent and not virtually abelian, and its word problem is not multiple context-free by~\cite[Corollary~1]{gks}.
+
+Every $p$ falls under one of the three cases.
+\end{proof}
+
+\begin{remark}\label{rem:polycyclic}
+If $G(c)$ is polycyclic, then $R$ is finitely generated as an abelian group, so some power $x^{j+1}$ with $j\ge0$ is an integer combination of $x^{-j},\dots,x^{j}$ in $R$. This gives an element of the ideal $(p)$ with highest coefficient $1$, and comparing highest coefficients shows $c_s=\pm1$. In the same way $c_0=\pm1$. So Case~II does not occur for polycyclic groups, and Corollary~\ref{cor:poly} rests on Theorem~\ref{thm:dist} and on the case of virtually nilpotent groups, for which see Remark~\ref{rem:nilpotent}.
+\end{remark}
+
+\subsection{The theorem on soluble groups}
+
+We quote the structure theorems of Brough and Holt. Recall that $\Z^\infty$ denotes a free abelian group of countably infinite rank, and let $G'$ be the commutator subgroup of $G$.
+\begin{itemize}
+  \item \cite[Theorem~3.3]{broughholt}: a finitely generated metabelian group that is not virtually abelian has a finitely generated subgroup isomorphic to $\Z\wr\Z$, to $C_p\wr\Z$ for some prime $p$, or to a proper $Gc$-group.
+  \item \cite[Theorem~4.6]{broughholt}: for a finitely generated torsion-free soluble group $G$ at least one of the following holds: $G$ is virtually abelian; $G'$ has a subgroup isomorphic to $\Z^\infty$; $G$ has a subgroup isomorphic to a proper $Gc$-group.
+  \item \cite[Theorem~5.2]{broughholt}: for a finitely generated soluble group $G$ at least one of the following holds: (i)~$G$ is virtually abelian; (ii)~$G'$ has a subgroup isomorphic to $\Z^\infty$; (iii)~$G$ has a subgroup isomorphic to a proper $Gc$-group; (iv)~$G$ has a finitely generated subgroup $H$ with an infinite normal torsion subgroup $U$, such that $H/U$ is either free abelian or a proper $Gc$-group.
+\end{itemize}
+
+\begin{theorem}[Theorem~\ref{thm:H}]\label{thm:sol}
+Let $G$ be a finitely generated soluble group with multiple context-free word problem.
+\begin{enumerate}
+  \item[\textup{(a)}] If\/ $G$ is metabelian or torsion-free, then $G$ is virtually abelian.
+  \item[\textup{(b)}] In general, $G$ is virtually abelian or has a finitely generated subgroup $H$ with an infinite normal torsion subgroup $U$ such that $H/U$ is free abelian or a proper $Gc$-group.
+\end{enumerate}
+Conversely, every finitely generated virtually abelian group has multiple context-free word problem.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:zinf} the group $G$ has no subgroup isomorphic to $\Z^\infty$ or to $\Z\wr\Z$. By Lemma~\ref{lem:hered}(b) no finitely generated subgroup of $G$ has a word problem that is not multiple context-free, so $G$ has no subgroup isomorphic to $C_p\wr\Z$ (Theorem~\ref{thm:lamp}) or to a proper $Gc$-group (Proposition~\ref{prop:gc}). The three theorems quoted above now give (a) for metabelian groups, (a) for torsion-free groups, and (b), in this order. The converse was noted after Lemma~\ref{lem:hered}.
+\end{proof}
+
+\begin{remark}\label{rem:iv}
+Let $H$ and $U$ be as in Theorem~\ref{thm:sol}(b). If $H$ has a finitely generated subgroup $K$ with a finite normal subgroup $Z$ such that $K/Z\cong C_p\wr\Z$ for some integer $p\ge2$, then the word problem of $G$ is not multiple context-free, by Corollary~\ref{cor:lampsub}. We do not know whether such a subgroup always exists.
+\end{remark}
+
+\input{sec_formal}
+
+% ==============================================================================
+\section{Questions}\label{sec:questions}
+% ==============================================================================
+
+\begin{enumerate}
+  \item[\textup{1.}] Is the word problem of the fundamental group of a closed orientable surface of genus at least two multiple context-free? This is Question~11 of~\cite{gks}. Such a group is hyperbolic, so it contains no subgroup isomorphic to $\Z^2$ and in particular none isomorphic to $F_2\times\Z$, and its finitely generated subgroups are quasiconvex. So neither Theorem~\ref{thm:dist} nor the theorem of~\cite{f2z} applies to it.
+  \item[\textup{2.}] Is every group with multiple context-free word problem virtually a free product of finitely many finitely generated abelian groups? The known examples are the fundamental groups of finite graphs of groups with virtually abelian vertex groups and finite edge groups~\cite[Theorem~A]{ks}; we do not know another.
+  \item[\textup{3.}] Is there a finitely generated soluble group with multiple context-free word problem that is not virtually abelian? By Theorem~\ref{thm:sol} such a group falls under case~(iv) of~\cite[Theorem~5.2]{broughholt}. Conversely, a group in case~(iv) is not virtually abelian, because the torsion subgroups of a finitely generated virtually abelian group are finite.
+  \item[\textup{4.}] Is every group with multiple context-free word problem finitely presented?
+\end{enumerate}
+
+\paragraph{Acknowledgements.}
+Large language models were used as research and engineering assistants during the exploration of proof strategies, the drafting of the exposition, and the construction of the Lean~4 formalisation. All definitions and statements were reviewed by the author, and the formalised theorems (\lean{projection\_bound}, \lean{undistorted}, \lean{lamplighter\_not\_mcf}, and \lean{lamplighter\_not\_mcf'}) are mechanically verified by the Lean~4 kernel without \lean{sorry} or non-standard axioms.
+
+% ==============================================================================
+%  References
+% ==============================================================================
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.2pt}
+
+\bibitem{agol}
+Ian Agol.
+\newblock The virtual Haken conjecture.
+\newblock \emph{Documenta Mathematica}, 18:1045--1087, 2013. With an appendix by Agol, Daniel Groves, and Jason Manning.
+
+\bibitem{abc}
+J.~Alonso, T.~Brady, D.~Cooper, V.~Ferlini, M.~Lustig, M.~Mihalik, M.~Shapiro, and H.~Short.
+\newblock Notes on word hyperbolic groups.
+\newblock In \emph{Group Theory from a Geometrical Viewpoint (Trieste, 1990)}, pages 3--63. World Scientific, 1991.
+
+\bibitem{afw}
+Matthias Aschenbrenner, Stefan Friedl, and Henry Wilton.
+\newblock \emph{3-manifold groups}.
+\newblock EMS Series of Lectures in Mathematics. European Mathematical Society, Z\"urich, 2015. Theorem and section numbers refer to the preprint version, arXiv:1205.0202v3.
+
+\bibitem{brough}
+Tara Brough.
+\newblock Groups with poly-context-free word problem.
+\newblock \emph{Groups Complexity Cryptology}, 6(1):9--29, 2014. Theorem numbers refer to arXiv:1104.1806.
+
+\bibitem{broughholt}
+Tara Brough and Derek~F. Holt.
+\newblock Finitely generated soluble groups and their subgroups.
+\newblock \emph{Communications in Algebra}, 41(5):1790--1799, 2013.
+
+\bibitem{burilloelder}
+J.~Burillo and Murray Elder.
+\newblock Metric properties of Baumslag--Solitar groups.
+\newblock \emph{International Journal of Algebra and Computation}, 25(5):799--811, 2015.
+
+\bibitem{davisolshanskii}
+Tara~C. Davis and Alexander~Yu. Olshanskii.
+\newblock Subgroup distortion in wreath products of cyclic groups.
+\newblock \emph{Journal of Pure and Applied Algebra}, 215(12):2987--3004, 2011.
+
+\bibitem{defl}
+Andrew Duncan, Murray Elder, Lisa Frenkel, and Mengfan Lyu.
+\newblock A substitution lemma for multiple context-free languages.
+\newblock \emph{International Journal of Algebra and Computation}, published online 2026, doi:10.1142/S0218196726500463. Preprint, arXiv:2509.02117.
+
+\bibitem{dunwoody}
+Martin~J. Dunwoody.
+\newblock The accessibility of finitely presented groups.
+\newblock \emph{Inventiones Mathematicae}, 81(3):449--457, 1985.
+
+\bibitem{eim}
+Joost Engelfriet, Kazuhiro Inaba, and Sebastian Maneth.
+\newblock Linear-bounded composition of tree-walking tree transducers: linear size increase and complexity.
+\newblock \emph{Acta Informatica}, 58:95--152, 2021.
+
+\bibitem{f2z}
+Guoxiang Fei.
+\newblock The word problem of $F_2\times\mathbb{Z}$ is not multiple context-free.
+\newblock Preprint, 2026, \href{https://doi.org/10.5281/zenodo.24631490}{\nolinkurl{doi:10.5281/zenodo.24631490}}.
+
+\bibitem{gms}
+Kilian Gebhardt, Fr\'ed\'eric Meunier, and Sylvain Salvati.
+\newblock $O_n$ is an $n$-MCFL.
+\newblock \emph{Journal of Computer and System Sciences}, 127:41--52, 2022.
+
+\bibitem{gilman}
+Robert~H. Gilman.
+\newblock Groups with multiple context-free word problems.
+\newblock In \emph{Languages and Automata: GAGTA Book~3}, pages 161--182. De Gruyter, 2024.
+
+\bibitem{gks}
+Robert~H. Gilman, Robert~P. Kropholler, and Saul Schleimer.
+\newblock Groups whose word problems are not semilinear.
+\newblock \emph{Groups Complexity Cryptology}, 10(2):53--62, 2018.
+
+\bibitem{ho}
+Meng-Che Ho.
+\newblock The word problem of $\mathbb{Z}^n$ is a multiple context-free language.
+\newblock \emph{Groups Complexity Cryptology}, 10(1):9--15, 2018.
+
+\bibitem{kkmsy}
+Makoto Kanazawa, Gregory~M. Kobele, Jens Michaelis, Sylvain Salvati, and Ryo Yoshinaka.
+\newblock The failure of the strong pumping lemma for multiple context-free languages.
+\newblock \emph{Theory of Computing Systems}, 55(1):250--278, 2014.
+
+\bibitem{kapovich}
+Ilya Kapovich.
+\newblock A non-quasiconvexity embedding theorem for hyperbolic groups.
+\newblock \emph{Mathematical Proceedings of the Cambridge Philosophical Society}, 127(3):461--486, 1999. Page references are to arXiv:math/9704203.
+
+\bibitem{kronecker}
+L.~Kronecker.
+\newblock Zwei S\"atze \"uber Gleichungen mit ganzzahligen Coefficienten.
+\newblock \emph{Journal f\"ur die reine und angewandte Mathematik}, 53:173--175, 1857.
+
+\bibitem{ks}
+Robert~P. Kropholler and Davide Spriano.
+\newblock Closure properties in the class of multiple context-free groups.
+\newblock \emph{Groups Complexity Cryptology}, 11(1):1--15, 2019.
+
+\bibitem{levitt}
+G.~Levitt.
+\newblock On the automorphism group of generalized Baumslag--Solitar groups.
+\newblock \emph{Geometry \& Topology}, 11:473--515, 2007.
+
+\bibitem{lsz}
+Markus Lohrey, Benjamin Steinberg, and Georg Zetzsche.
+\newblock Rational subsets and submonoids of wreath products.
+\newblock \emph{Information and Computation}, 243:191--204, 2015.
+
+\bibitem{lmr}
+A.~Lubotzky, S.~Mozes, and M.~S. Raghunathan.
+\newblock The word and Riemannian metrics on lattices of semisimple groups.
+\newblock \emph{Publications Math\'ematiques de l'IH\'ES}, 91:5--53, 2000.
+
+\bibitem{mullerschupp}
+David~E. Muller and Paul~E. Schupp.
+\newblock Groups, the theory of ends, and context-free languages.
+\newblock \emph{Journal of Computer and System Sciences}, 26(3):295--310, 1983.
+
+\bibitem{nguyensun}
+H.~T. Nguyen and H.~Sun.
+\newblock Subgroup distortion of 3-manifold groups.
+\newblock \emph{Transactions of the American Mathematical Society}, 373(9):6683--6711, 2020.
+
+\bibitem{osin}
+D.~V. Osin.
+\newblock Subgroup distortions in nilpotent groups.
+\newblock \emph{Communications in Algebra}, 29(12):5439--5463, 2001.
+
+\bibitem{rips}
+E.~Rips.
+\newblock Subgroups of small cancellation groups.
+\newblock \emph{Bulletin of the London Mathematical Society}, 14(1):45--47, 1982.
+
+\bibitem{salvati}
+Sylvain Salvati.
+\newblock MIX is a 2-MCFL and the word problem in $\mathbb{Z}^2$ is captured by the IO and the OI hierarchies.
+\newblock \emph{Journal of Computer and System Sciences}, 81(7):1252--1277, 2015.
+
+\bibitem{scott}
+P.~Scott.
+\newblock The geometries of 3-manifolds.
+\newblock \emph{Bulletin of the London Mathematical Society}, 15(5):401--487, 1983.
+
+\bibitem{seki}
+Hiroyuki Seki, Takashi Matsumura, Mamoru Fujii, and Tadao Kasami.
+\newblock On multiple context-free grammars.
+\newblock \emph{Theoretical Computer Science}, 88(2):191--229, 1991.
+
+\bibitem{smyth}
+C.~Smyth.
+\newblock The Mahler measure of algebraic numbers: a survey.
+\newblock In \emph{Number Theory and Polynomials}, London Mathematical Society Lecture Note Series 352, pages 322--349. Cambridge University Press, 2008.
+
+\bibitem{vwj}
+K.~Vijay-Shanker, David~J. Weir, and Aravind~K. Joshi.
+\newblock Characterizing structural descriptions produced by various grammatical formalisms.
+\newblock In \emph{Proceedings of the 25th Annual Meeting of the Association for Computational Linguistics}, pages 104--111. Association for Computational Linguistics, 1987.
+
+\bibitem{wise}
+Daniel~T. Wise.
+\newblock Research announcement: the structure of groups with a quasiconvex hierarchy.
+\newblock \emph{Electronic Research Announcements in Mathematical Sciences}, 16:44--55, 2009.
+
+\end{thebibliography}
+
+\end{document}

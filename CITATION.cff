@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you cite this formalisation or accompanying paper, please use the metadata below."
+title: "Subgroup distortion and multiple context-free word problems (Lean 4 Formalisation)"
+type: software
+authors:
+  - family-names: Fei
+    given-names: Guoxiang
+    email: gxfguoxiang@gmail.com
+    orcid: "https://orcid.org/0009-0002-8510-5794"
+version: "1.0.0"
+date-released: "2026-11-29"
+license: MIT
+repository-code: "https://github.com/feiguoxiang/mcf-groups-distortion"
+keywords:
+  - word problem
+  - multiple context-free language
+  - subgroup distortion
+  - Baumslag-Solitar group
+  - lamplighter group
+  - 3-manifold group
+  - soluble group
+  - Lean 4

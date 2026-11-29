@@ -1,0 +1,41 @@
+name: Lean 4 Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean 4
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build library (zero warnings)
+        run: lake build
+
+      - name: Check for sorry, axiom, and native_decide
+        run: |
+          if grep -rnE "\bsorry\b|\badmit\b|\baxiom\b|\bnative_decide\b|\bunsafe\b|implemented_by|@\[extern" MCFGroups.lean MCFGroups/; then
+            echo "Found forbidden construct!"
+            exit 1
+          fi
+
+      - name: Verify main theorem statements and axioms
+        run: |
+          lake env lean --stdin <<'EOF'
+          import MCFGroups
+          #check @MCFGroups.projection_bound
+          #check @MCFGroups.undistorted
+          #check @MCFGroups.Lamp.lamplighter_not_mcf
+          #check @MCFGroups.Lamp.lamplighter_not_mcf'
+          #print axioms MCFGroups.projection_bound
+          #print axioms MCFGroups.undistorted
+          #print axioms MCFGroups.Lamp.lamplighter_not_mcf
+          #print axioms MCFGroups.Lamp.lamplighter_not_mcf'
+          EOF

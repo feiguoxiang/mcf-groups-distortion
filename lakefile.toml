@@ -1,0 +1,6 @@
+name = "MCFGroups"
+version = "0.1.0"
+defaultTargets = ["MCFGroups"]
+
+[[lean_lib]]
+name = "MCFGroups"
