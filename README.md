@@ -5,7 +5,7 @@
 A self-contained Lean 4 formalisation (core library only, zero Mathlib, zero external dependencies, zero `sorry`) accompanying the paper *Subgroup distortion and multiple context-free word problems* (companion to [`f2xz-not-mcfl`](https://github.com/feiguoxiang/f2xz-not-mcfl), preprint DOI [`10.5281/zenodo.24631490`](https://doi.org/10.5281/zenodo.24631490)).
 
 It formally proves:
-1. **Linear Projection Bound for MCFLs** (Theorem A): for every multiple context-free language $L \subseteq \Sigma^*$ and erasing projection $\pi : \Sigma^* \to \Delta^*$, there is a constant $C$ such that every $w \in L$ shares its projection with some $w' \in L$ of length at most $C(|\pi(w)| + 1)$.
+1. **Linear Projection Bound for MCFLs** (Theorem A): for every multiple context-free language $L \subseteq \Sigma^{\ast}$ and erasing projection $\pi : \Sigma^{\ast} \to \Delta^{\ast}$, there is a constant $C$ such that every $w \in L$ shares its projection with some $w' \in L$ of length at most $C(|\pi(w)| + 1)$.
 2. **Undistorted Subgroups** (core argument of Theorem B, answering Question 8 of Gilman, Kropholler and Schleimer, 2018): if a finitely generated group has a multiple context-free word problem, every finitely generated subgroup is undistorted.
 3. **Lamplighter Groups** (Theorem G): for every integer $p \ge 2$, the word problem of $C_p \wr \mathbb{Z}$ is not multiple context-free.
 
