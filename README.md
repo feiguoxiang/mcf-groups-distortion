@@ -1,6 +1,7 @@
 # Subgroup distortion and multiple context-free word problems
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24646385.svg)](https://doi.org/10.5281/zenodo.24646385)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24646385.svg)](https://doi.org/10.5281/zenodo.24646385)
+[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24646403.svg)](https://doi.org/10.5281/zenodo.24646403)
 
 **Author:** FEI Guoxiang · ORCID: [`0009-0002-8510-5794`](https://orcid.org/0009-0002-8510-5794) · `gxfguoxiang@gmail.com`
 
@@ -92,7 +93,7 @@ EOF
 
 ## Paper
 
-The accompanying paper is in [`paper/main.tex`](paper/main.tex) (compiled PDF: [`paper/main.pdf`](paper/main.pdf)). Combining the projection bound, the theorem on $F_2 \times \mathbb{Z}$, and the lamplighter theorem, it also establishes complete classifications of multiple context-free word problems for Baumslag–Solitar groups $\mathrm{BS}(m,n)$, polycyclic-by-finite groups, metabelian and torsion-free finitely generated soluble groups, and closed orientable $3$-manifold groups, as well as local quasiconvexity for hyperbolic groups with multiple context-free word problem.
+The accompanying paper is in [`paper/main.tex`](paper/main.tex) (compiled PDF: [`paper/main.pdf`](paper/main.pdf); Zenodo preprint DOI [`10.5281/zenodo.24646403`](https://doi.org/10.5281/zenodo.24646403)). Combining the projection bound, the theorem on $F_2 \times \mathbb{Z}$, and the lamplighter theorem, it also establishes complete classifications of multiple context-free word problems for Baumslag–Solitar groups $\mathrm{BS}(m,n)$, polycyclic-by-finite groups, metabelian and torsion-free finitely generated soluble groups, and closed orientable $3$-manifold groups, as well as local quasiconvexity for hyperbolic groups with multiple context-free word problem.
 
 ## License
 
