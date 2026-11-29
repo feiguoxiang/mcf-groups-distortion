@@ -1,5 +1,7 @@
 # Subgroup distortion and multiple context-free word problems
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24646385.svg)](https://doi.org/10.5281/zenodo.24646385)
+
 **Author:** FEI Guoxiang · ORCID: [`0009-0002-8510-5794`](https://orcid.org/0009-0002-8510-5794) · `gxfguoxiang@gmail.com`
 
 A self-contained Lean 4 formalisation (core library only, zero Mathlib, zero external dependencies, zero `sorry`) accompanying the paper *Subgroup distortion and multiple context-free word problems* (companion to [`f2xz-not-mcfl`](https://github.com/feiguoxiang/f2xz-not-mcfl), preprint DOI [`10.5281/zenodo.24631490`](https://doi.org/10.5281/zenodo.24631490)).

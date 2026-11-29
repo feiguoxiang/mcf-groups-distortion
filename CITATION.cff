@@ -8,6 +8,7 @@ authors:
     email: gxfguoxiang@gmail.com
     orcid: "https://orcid.org/0009-0002-8510-5794"
 version: "1.0.0"
+doi: "10.5281/zenodo.24646385"
 date-released: "2026-11-29"
 license: MIT
 repository-code: "https://github.com/feiguoxiang/mcf-groups-distortion"
